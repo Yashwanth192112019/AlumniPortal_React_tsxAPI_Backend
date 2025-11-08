@@ -1,0 +1,6 @@
+@Alumni_Protal_HostAddress = http://localhost:5075
+
+GET {{Alumni_Protal_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
