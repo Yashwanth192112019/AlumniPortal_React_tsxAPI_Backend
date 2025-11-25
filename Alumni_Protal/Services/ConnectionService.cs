@@ -15,8 +15,7 @@ namespace AlumniPortal.Services
             _repo = repo;
         }
 
-        public async Task<IEnumerable<Connection>> GetConnectionsForUserAsync(Guid userId)
-            => await _repo.GetConnectionsForUserAsync(userId);
+       
 
         public async Task<Connection?> GetByIdAsync(Guid id)
         {
@@ -27,8 +26,15 @@ namespace AlumniPortal.Services
         public async Task<IEnumerable<Connection?>> GetallConnections()
             => await _repo.Getallconnections();
 
-        public async Task<IEnumerable<Connection>> GetPendingRequestsAsync(Guid receiverId)
-            => await _repo.GetPendingRequestsAsync(receiverId);
+        public async Task<IEnumerable<Connection>> GetConnectionsForUserAsync(Guid userId)
+     => await _repo.GetConnectionsForUserAsync(userId);
+
+        public async Task<IEnumerable<Connection>> GetPendingRequestsForReceiverAsync(Guid userId)
+            => await _repo.GetPendingRequestsForReceiverAsync(userId);
+
+        public async Task<IEnumerable<Connection>> GetPendingRequestsForSenderAsync(Guid userId)
+            => await _repo.GetPendingRequestsForSenderAsync(userId);
+
 
         public async Task<Connection?> GetExistingConnectionAsync(Guid requesterId, Guid receiverId)
             => await _repo.GetExistingConnectionAsync(requesterId, receiverId);

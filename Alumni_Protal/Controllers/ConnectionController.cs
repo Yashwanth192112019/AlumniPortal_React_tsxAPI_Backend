@@ -33,14 +33,33 @@ namespace AlumniPortal.Controllers
             return Ok(connections);
         }
 
-        // ✅ Get pending requests for logged-in user
-        [HttpGet("pending")]
-        public async Task<IActionResult> GetPendingRequests()
+        [Authorize]
+        [HttpGet("accepted")]
+        public async Task<IActionResult> GetAcceptedConnections()
         {
             var currentUserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var pending = await _service.GetPendingRequestsAsync(currentUserId);
+            var connections = await _service.GetConnectionsForUserAsync(currentUserId);
+            return Ok(connections);
+        }
+
+        [Authorize]
+        [HttpGet("pending/received")]
+        public async Task<IActionResult> GetPendingReceived()
+        {
+            var currentUserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var pending = await _service.GetPendingRequestsForReceiverAsync(currentUserId);
             return Ok(pending);
         }
+
+        [Authorize]
+        [HttpGet("pending/sent")]
+        public async Task<IActionResult> GetPendingSent()
+        {
+            var currentUserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+            var pending = await _service.GetPendingRequestsForSenderAsync(currentUserId);
+            return Ok(pending);
+        }
+
 
         // ✅ Send a connection request (uses current user as requester)
         [HttpPost("send/{receiverId}")]

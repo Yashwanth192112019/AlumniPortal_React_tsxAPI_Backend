@@ -56,6 +56,7 @@ namespace AlumniPortal.Controllers
         [HttpPost]
         public async Task<IActionResult> Add([FromForm] NewsCreateDto dto)
         {
+            Console.WriteLine($"News Create - Title: {dto.Title}, HasThumbnail: {dto.Thumbnail != null}");
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
@@ -67,19 +68,20 @@ namespace AlumniPortal.Controllers
             string? photoPath = null;
             if (dto.Thumbnail != null)
             {
-                var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "NewsImages");
-                if (!Directory.Exists(uploadsFolder))
-                    Directory.CreateDirectory(uploadsFolder);
+                Console.WriteLine($"Processing thumbnail: {dto.Thumbnail.FileName}");
+                var folderPath = Path.Combine("wwwroot", "Uploads", "NewsImages");
+                if (!Directory.Exists(folderPath))
+                    Directory.CreateDirectory(folderPath);
 
-                var uniqueFileName = $"{Guid.NewGuid()}_{dto.Thumbnail.FileName}";
-                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.Thumbnail.FileName)}";
+                var filePath = Path.Combine(folderPath, fileName);
 
                 using (var stream = new FileStream(filePath, FileMode.Create))
                 {
                     await dto.Thumbnail.CopyToAsync(stream);
                 }
 
-                photoPath = $"/uploads/{uniqueFileName}";
+                photoPath = $"/Uploads/NewsImages/{fileName}";
             }
 
             // Map DTO → Entity

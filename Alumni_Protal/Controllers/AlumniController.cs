@@ -2,6 +2,7 @@
 using AlumniPortal.Interface;
 using AlumniPortal.Models;
 using AlumniPortal.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Hosting;
 using System;
@@ -47,6 +48,27 @@ namespace AlumniPortal.Controllers
                 return NotFound("Profile not found for this user.");
             return Ok(profile);
         }
+
+        [Authorize(Roles = "Faculty,Admin")]
+        [HttpPut("{id}/approve")]
+        public async Task<IActionResult> ApproveProfile(Guid id)
+        {
+            try
+            {
+                var profile = await _service.GetProfileByIdAsync(id);
+                if (profile == null)
+                    return NotFound(new { message = "Profile not found" });
+
+                profile.ProfileVisibleToPublic = true;
+                var updated = await _service.UpdateProfileAsync(id, profile);
+                return Ok(updated);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Failed to approve profile", error = ex.Message });
+            }
+        }
+
 
         [HttpGet("search")]
         public async Task<IActionResult> Search([FromQuery] string keyword)
@@ -123,7 +145,7 @@ namespace AlumniPortal.Controllers
         }
 
 
-        [AuthorizeAlumniOnly]
+        [Authorize]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromForm] AlumniCreateDto dto)
         {

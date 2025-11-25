@@ -39,11 +39,6 @@ namespace AlumniPortal.Controllers
                 if (!postExists)
                     return BadRequest(new { message = "Invalid post ID. Post not found." });
 
-                // ✅ Prevent user from liking own post
-                var postOwnerId = await _postService.GetPostOwnerIdAsync(postId);
-                if (postOwnerId == userId)
-                    return BadRequest(new { message = "You cannot like your own post." });
-
                 // ✅ Add like (duplicate prevention handled inside service)
                 var result = await _service.AddLikeAsync(postId, userId);
                 return Ok(new { message = "Post liked successfully.", result });

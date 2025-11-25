@@ -7,6 +7,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.Text.Json.Serialization;
 
+    [EventDateValidation]
     public class EventCreateDTO
     {
 

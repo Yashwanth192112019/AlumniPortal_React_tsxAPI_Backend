@@ -72,7 +72,7 @@ namespace AlumniPortal.Services
             }
 
             // Role-based logic
-            if (userRole == "Faculty")
+            if (userRole == "Faculty" || userRole == "Admin")
             {
                 newEvent.IsApproved = true;
                 newEvent.IsPublic = true;
@@ -100,6 +100,14 @@ namespace AlumniPortal.Services
 
             var userRole = user.FindFirstValue(ClaimTypes.Role);
             var currentUserId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier));
+            
+            Console.WriteLine($"Update Event - ID: {id}, Role: {userRole}, CreatedBy: {existing.CreatedByUserId}, CurrentUser: {currentUserId}");
+
+            // Update basic fields
+            existing.Title = dto.Title ?? existing.Title;
+            existing.Description = dto.Description ?? existing.Description;
+            existing.StartsAt = dto.StartsAt != default ? dto.StartsAt : existing.StartsAt;
+            existing.EndsAt = dto.EndsAt != default ? dto.EndsAt : existing.EndsAt;
 
             // Alumni can only update their own events
             if (userRole == "Alumni")
@@ -107,13 +115,7 @@ namespace AlumniPortal.Services
                 if (existing.CreatedByUserId != currentUserId)
                     throw new UnauthorizedAccessException("You can only update your own event.");
 
-                // Alumni can only modify content fields
-                existing.Title = dto.Title ?? existing.Title;
-                existing.Description = dto.Description ?? existing.Description;
-                existing.StartsAt = dto.StartsAt != default ? dto.StartsAt : existing.StartsAt;
-                existing.EndsAt = dto.EndsAt != default ? dto.EndsAt : existing.EndsAt;
-
-                // Alumni cannot change approval or visibility
+                // Alumni updates require re-approval
                 existing.IsApproved = false;
                 existing.IsPublic = false;
                 existing.ApprovedByUserId = null;
@@ -121,19 +123,23 @@ namespace AlumniPortal.Services
             }
             else if (userRole == "Faculty" || userRole == "Admin")
             {
-                // Faculty/Admin can update everything, including approval
-                existing.Title = dto.Title ?? existing.Title;
-                existing.Description = dto.Description ?? existing.Description;
-                existing.StartsAt = dto.StartsAt != default ? dto.StartsAt : existing.StartsAt;
-                existing.EndsAt = dto.EndsAt != default ? dto.EndsAt : existing.EndsAt;
-
-                if (dto.IsApproved.HasValue)
+                // Faculty/Admin updating their own event - keep approved
+                if (existing.CreatedByUserId == currentUserId)
+                {
+                    existing.IsApproved = true;
+                    existing.IsPublic = true;
+                    existing.ApprovedByUserId = currentUserId;
+                    Console.WriteLine("Faculty updating own event - keeping approved");
+                }
+                // Faculty/Admin approving someone else's event
+                else if (dto.IsApproved.HasValue)
                 {
                     existing.IsApproved = dto.IsApproved.Value;
+                    existing.IsPublic = dto.IsApproved.Value;
                     existing.ApprovedByUserId = currentUserId;
+                    Console.WriteLine($"Faculty approving other event - IsApproved: {dto.IsApproved.Value}");
                 }
 
-                existing.IsPublic = dto.IsPublic ?? existing.IsPublic;
                 existing.RejectionReason = dto.RejectionReason ?? existing.RejectionReason;
             }
 

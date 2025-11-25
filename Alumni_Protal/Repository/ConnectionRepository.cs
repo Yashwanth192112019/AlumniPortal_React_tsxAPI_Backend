@@ -40,6 +40,7 @@ namespace AlumniPortal.Repository
 
         public async Task<IEnumerable<Connection>> GetConnectionsForUserAsync(Guid userId)
         {
+            // ✅ Return accepted connections for both sides
             return await _context.Connections
                 .Where(c => (c.RequesterId == userId || c.ReceiverId == userId) && c.Status == "Accepted")
                 .Include(c => c.Requester)
@@ -47,13 +48,24 @@ namespace AlumniPortal.Repository
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<Connection>> GetPendingRequestsAsync(Guid receiverId)
+        public async Task<IEnumerable<Connection>> GetPendingRequestsForReceiverAsync(Guid receiverId)
         {
+            // ✅ Return pending requests that current user has to approve
             return await _context.Connections
                 .Where(c => c.ReceiverId == receiverId && c.Status == "Pending")
                 .Include(c => c.Requester)
                 .ToListAsync();
         }
+
+        public async Task<IEnumerable<Connection>> GetPendingRequestsForSenderAsync(Guid senderId)
+        {
+            // ✅ Return pending requests that current user has sent
+            return await _context.Connections
+                .Where(c => c.RequesterId == senderId && c.Status == "Pending")
+                .Include(c => c.Receiver)
+                .ToListAsync();
+        }
+
 
         public async Task<Connection> AddAsync(Connection connection)
         {

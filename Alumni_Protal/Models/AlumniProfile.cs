@@ -49,7 +49,7 @@ public class AlumniProfile
     public ICollection<Employment>? Employments { get; set; } = new List<Employment>();
 
     // Privacy settings
-    public bool ProfileVisibleToPublic { get; set; } = true;
+    public bool ProfileVisibleToPublic { get; set; } = false;
 
     // Audit fields
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -23,36 +23,56 @@ namespace AlumniPortal.Controllers
         public async Task<IActionResult> Login([FromBody] LoginDto login)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new { message = "Invalid input data.", errors = ModelState });
 
-            var user = await _context.Users
-                .Include(u => u.Role)
-                .FirstOrDefaultAsync(u => u.Email == login.Email);
-
-            if (user == null)
-                return Unauthorized("Invalid email or password.");
-
-            // Here, normally you'd verify hashed password (using BCrypt or similar)
-            if (user.PasswordHash != login.Password)
-                return Unauthorized("Invalid email or password.");
-
-            var token = _tokenService.GenerateToken(user);
-
-            return Ok(new
+            try
             {
-                Token = token,
-                User = new { user.Id, user.Email }
-            });
+                var user = await _context.Users
+                    .Include(u => u.Role)
+                    .FirstOrDefaultAsync(u => u.Email == login.Email);
+
+                if (user == null)
+                    return Unauthorized(new { message = "Invalid email or password." });
+
+
+                if (user.PasswordHash != login.Password)
+                    return Unauthorized(new { message = "Invalid email or password." });
+
+                var token = _tokenService.GenerateToken(user);
+
+                return Ok(new
+                {
+                    token,
+                    user = new
+                    {
+                        user.Id,
+                        user.Email,
+                        role = user.Role?.Name
+                    },
+                    message = "Login successful."
+                });
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[ERROR] Login failed: {ex.Message}");
+
+                return StatusCode(StatusCodes.Status500InternalServerError, new
+                {
+                    message = "Login failed. Please check your credentials or try again later."
+                });
+            }
+        }
+
+
+        // DTO for Login
+        public class LoginDto
+        {
+            [Required, EmailAddress]
+            public string Email { get; set; }
+
+            [Required]
+            public string Password { get; set; }
         }
     }
 
-    // DTO for Login
-    public class LoginDto
-    {
-        [Required, EmailAddress]
-        public string Email { get; set; }
-
-        [Required]
-        public string Password { get; set; }
-    }
 }

@@ -78,7 +78,7 @@ namespace AlumniPortal.Controllers
                     await dto.postimage.CopyToAsync(stream);
                 }
 
-                photoPath = $"/uploads/{uniqueFileName}";
+                photoPath = $"/uploads/PostImages/{uniqueFileName}";
             }
 
             // ✅ Map DTO → Entity
@@ -100,46 +100,53 @@ namespace AlumniPortal.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromForm] PostCreateDto dto)
         {
-            var existing = await _postService.GetPostByIdAsync(id);
-            if (existing == null)
-                return NotFound("Post not found.");
-
-            // ✅ Get logged-in user
-            var currentUserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
-            var userRole = User.FindFirstValue(ClaimTypes.Role);
-
-            // ✅ Only post owner or Admin can edit
-            if (userRole == "Alumni" || userRole == "Faculty")
+            try
             {
-                if (existing.UserId != currentUserId)
-                    return Forbid("You can only edit your own post.");
-            }
+                var postOwnerId = await _postService.GetPostOwnerIdAsync(id);
+                if (postOwnerId == null)
+                    return NotFound("Post not found.");
 
-            // Update fields
-            existing.Caption = dto.Caption ?? existing.Caption;
+                var currentUserId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+                var userRole = User.FindFirstValue(ClaimTypes.Role);
 
-            // 🖼 Handle file upload
-            if (dto.postimage != null)
-            {
-                var folderPath = Path.Combine("wwwroot", "Uploads", "PostImages");
-                if (!Directory.Exists(folderPath))
-                    Directory.CreateDirectory(folderPath);
-
-                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.postimage.FileName)}";
-                var filePath = Path.Combine(folderPath, fileName);
-
-                using (var stream = new FileStream(filePath, FileMode.Create))
+                if (userRole == "Alumni" || userRole == "Faculty")
                 {
-                    await dto.postimage.CopyToAsync(stream);
+                    if (postOwnerId != currentUserId)
+                        return Forbid("You can only edit your own post.");
                 }
 
-                existing.ImageUrl = $"/Uploads/PostImages/{fileName}";
+                string imageUrl = null;
+                if (dto.postimage != null)
+                {
+                    var folderPath = Path.Combine("wwwroot", "uploads", "PostImages");
+                    if (!Directory.Exists(folderPath))
+                        Directory.CreateDirectory(folderPath);
+
+                    var fileName = $"{Guid.NewGuid()}{Path.GetExtension(dto.postimage.FileName)}";
+                    var filePath = Path.Combine(folderPath, fileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await dto.postimage.CopyToAsync(stream);
+                    }
+
+                    imageUrl = $"/uploads/PostImages/{fileName}";
+                }
+
+                var updatedPost = new Post
+                {
+                    Id = id,
+                    Caption = dto.Caption,
+                    ImageUrl = imageUrl
+                };
+
+                var result = await _postService.UpdatePostAsync(id, updatedPost);
+                return Ok(result);
             }
-
-            existing.CreatedAt = DateTime.UtcNow;
-
-            await _postService.UpdatePostAsync(id, existing);
-            return Ok(existing);
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Failed to update post", error = ex.Message });
+            }
         }
 
 

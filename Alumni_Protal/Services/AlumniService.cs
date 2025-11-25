@@ -82,5 +82,9 @@ namespace AlumniPortal.Services
             await _repo.SaveAsync();
             return true;
         }
+
+        public async Task<AlumniProfile?> ApproveProfileAsync(Guid id)
+         => await _repo.ApproveProfileAsync(id);
+
     }
 }

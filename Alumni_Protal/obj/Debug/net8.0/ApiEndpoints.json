@@ -180,6 +180,22 @@
   },
   {
     "ContainingType": "AlumniPortal.Controllers.AlumniProfileController",
+    "Method": "ApproveProfile",
+    "RelativePath": "api/AlumniProfile/{id}/approve",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AlumniPortal.Controllers.AlumniProfileController",
     "Method": "Filter",
     "RelativePath": "api/AlumniProfile/filter",
     "HttpMethod": "GET",
@@ -339,6 +355,16 @@
   },
   {
     "ContainingType": "AlumniPortal.Controllers.ConnectionController",
+    "Method": "GetAcceptedConnections",
+    "RelativePath": "api/Connection/accepted",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AlumniPortal.Controllers.ConnectionController",
     "Method": "GetALLConnections",
     "RelativePath": "api/Connection/all",
     "HttpMethod": "GET",
@@ -369,8 +395,18 @@
   },
   {
     "ContainingType": "AlumniPortal.Controllers.ConnectionController",
-    "Method": "GetPendingRequests",
-    "RelativePath": "api/Connection/pending",
+    "Method": "GetPendingReceived",
+    "RelativePath": "api/Connection/pending/received",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AlumniPortal.Controllers.ConnectionController",
+    "Method": "GetPendingSent",
+    "RelativePath": "api/Connection/pending/sent",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -1249,7 +1285,7 @@
     "Parameters": [
       {
         "Name": "login",
-        "Type": "AlumniPortal.Controllers.LoginDto",
+        "Type": "AlumniPortal.Controllers.TokenController\u002BLoginDto",
         "IsRequired": true
       }
     ],

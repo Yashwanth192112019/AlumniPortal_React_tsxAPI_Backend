@@ -28,9 +28,9 @@
         public string Gender { get; set; }
 
         [MaxLength(100)]
-        public string Location { get; set; }
+        public string? Location { get; set; }
 
-        [Url, MaxLength(255)]
+        [Required, Url, MaxLength(255)]
         public string LinkedInUrl { get; set; }
 
         [MaxLength(500, ErrorMessage = "Bio cannot exceed 500 characters.")]
@@ -39,7 +39,7 @@
 
         public IFormFile? profileimage {  get; set; }
 
-        public bool ProfileVisibleToPublic { get; set; } = true;
+        public bool ProfileVisibleToPublic { get; set; } = false;
 
     }
 

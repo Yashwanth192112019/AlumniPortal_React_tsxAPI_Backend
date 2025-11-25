@@ -68,7 +68,19 @@ namespace AlumniPortal.Repository
 
         public async Task UpdateAsync(Event ev)
         {
-            _context.Events.Update(ev);
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+                $@"UPDATE Events SET 
+                    Title = {ev.Title}, 
+                    Description = {ev.Description}, 
+                    StartsAt = {ev.StartsAt}, 
+                    EndsAt = {ev.EndsAt}, 
+                    IsApproved = {ev.IsApproved}, 
+                    IsPublic = {ev.IsPublic}, 
+                    ApprovedByUserId = {ev.ApprovedByUserId}, 
+                    ImageUrl = {ev.ImageUrl},
+                    RejectionReason = {ev.RejectionReason}
+                WHERE Id = {ev.Id}"
+            );
         }
 
         public async Task DeleteAsync(int id)

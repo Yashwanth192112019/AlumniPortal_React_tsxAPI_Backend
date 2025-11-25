@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Alumni_Protal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a0484b86b58e71a116bb8afead5a3bc1d1d8f856")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f05e395878961826ac0894d1603498c220345b9f")]
 [assembly: System.Reflection.AssemblyProductAttribute("Alumni_Protal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Alumni_Protal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

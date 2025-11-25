@@ -32,8 +32,16 @@ namespace AlumniPortal.Controllers
             if (profile == null)
                 return NotFound(new { message = "Alumni profile not found." });
 
-            if (role != "Admin" && profile.UserId != userId)
-                return Forbid("You can only view your own employment records.");
+            // Allow Admin, Faculty, Alumni (for approved profiles), and the profile owner to view employment records
+            bool isOwner = profile.UserId == userId;
+            bool canView = role == "Admin" || role == "Faculty" || role == "Alumni" || isOwner;
+            
+            if (!canView)
+                return Forbid("You do not have permission to view these employment records.");
+            
+            // Non-owners can only view approved profiles
+            if (!isOwner && !profile.ProfileVisibleToPublic && role != "Admin" && role != "Faculty")
+                return Forbid("This profile is pending approval.");
 
             var data = await _service.GetByAlumniIdAsync(profileId);
             return Ok(data);

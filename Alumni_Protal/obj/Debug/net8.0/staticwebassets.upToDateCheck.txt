@@ -8,3 +8,71 @@ wwwroot\Uploads\ProfileImages\ab8cc4a5-a37b-4f2f-87d2-6384b9d56733_anil-passport
 wwwroot\Uploads\ProfileImages\b6e8cc06-8e4a-475b-9f5a-d74750dd4c54_anil-passport-size.jpg
 wwwroot\Uploads\ProfileImages\f35a3e05-cc8d-4111-87df-42bf9e134253.jpeg
 wwwroot\Uploads\EventImages\d24af712-bdb5-461a-9901-31bf7bc24019.jpeg
+wwwroot\Uploads\PostImages\1c06ece4-9863-491d-8b95-c8c249ceecab_download (2).jpg
+wwwroot\Uploads\ProfileImages\35adea8e-ccd2-4299-80e2-b7bdab11d3e2.jpg
+wwwroot\Uploads\AlumniProfileImages\48f9f6a3-fda9-49e7-8d00-42d7f4250935_download (1).jpg
+wwwroot\Uploads\AlumniProfileImages\2a92e7d9-d891-411b-af00-2c5c3e0a967e_download (1).jpg
+wwwroot\Uploads\AlumniProfileImages\1a6c312f-9ad2-43e0-82ec-3ce69ad949bf.jpg
+wwwroot\Uploads\EventImages\a9cc20ff-158d-48a1-9fa5-701e54f43843.jpg
+wwwroot\Uploads\NewsImages\c9ce0520-0a40-418e-b572-b5eae80d0084_307246.jpg
+wwwroot\Uploads\NewsImages\281c9b93-4e04-4224-9b0a-f3de5d1d39e1.jpg
+wwwroot\Uploads\AlumniProfileImages\db84d5ed-a83e-405f-a642-70e47aa4a571_ps_photo.jpeg
+wwwroot\Uploads\ProfileImages\fcad7892-ec47-43c7-82ec-c2b8f7557180.jpeg
+wwwroot\Uploads\PostImages\dc10f149-b6c9-4147-ba4d-065bd90d55eb_a_man_standing_next_to_his_car_admiring_the_view_of_the_field_art-wallpaper-2880x1800.jpg
+wwwroot\Uploads\PostImages\852f85a9-0339-4313-9543-5b8d2c65919d_images (3).jpeg
+wwwroot\Uploads\PostImages\89f4a231-9c76-4125-a468-becb7ddcc3ad_download (3).jpeg
+wwwroot\Uploads\EventImages\fd0902f5-bd5c-4691-a09a-a30cbd98a0e8.jpeg
+wwwroot\Uploads\PostImages\5703c0c1-9c2a-4d05-938f-6d40a58750ad_pexels-pixabay-326055.jpg
+wwwroot\Uploads\AlumniProfileImages\e84ae38f-54f6-466d-a857-905dbe009ea1.jpg
+wwwroot\Uploads\EventImages\b261047a-f8a6-429e-a47e-f9368ee544c5.jpg
+wwwroot\Uploads\EventImages\93dc59da-e3ef-421f-a82b-92c26a898a41.jpg
+wwwroot\Uploads\EventImages\c8cde032-7e2a-44d1-a690-07aa56d492f2.jpg
+wwwroot\Uploads\PostImages\7aa5a3f0-8c92-4838-bc73-e1c83998c159_Beretta_M92FS_01.jpg
+wwwroot\Uploads\PostImages\1ec72f39-3a41-4370-b428-e184874b5051.jpg
+wwwroot\Uploads\PostImages\d15cc45d-bd4e-4257-b024-054e93c1560e.jpg
+wwwroot\Uploads\PostImages\5430e868-196d-433b-93af-a8ecc523f096.jpg
+wwwroot\Uploads\PostImages\3b1fc29a-7764-44d8-aca2-37d50b51e640.jpg
+wwwroot\Uploads\PostImages\f239a115-de13-4eef-8e04-8a7490ecc77f.jpg
+wwwroot\Uploads\PostImages\93e240f1-7aef-41b1-9c43-73bf76dc9ae5.jpg
+wwwroot\Uploads\PostImages\89c83797-0dd7-49b1-ab3c-5773231749a3.jpg
+wwwroot\Uploads\PostImages\a200be48-bf42-4d62-b05a-8063f916c006.jpg
+wwwroot\Uploads\PostImages\a46a94ab-6ecc-46fa-8198-e8210826a7b3.jpg
+wwwroot\Uploads\PostImages\47c299a6-edac-4950-b37c-694872cd841d.jpg
+wwwroot\Uploads\PostImages\e799fac9-75fb-4dda-9559-fc09ea9518ce.jpg
+wwwroot\Uploads\NewsImages\b34c5198-ffb6-4efe-a35f-9ebfd5350291_download.png
+wwwroot\Uploads\NewsImages\5b4e3521-fc81-485e-baa8-4af3fab5b080.png
+wwwroot\Uploads\ProfileImages\1e7d04a4-ecc8-4703-9001-9845da838433.png
+wwwroot\Uploads\EventImages\f73d6d4b-3221-4e35-b482-75f6326fee53.jpg
+wwwroot\Uploads\EventImages\a9788b92-c4a7-451a-8dfd-71b387e9d8df.jpg
+wwwroot\Uploads\EventImages\2330a685-68f0-431e-baa1-459bf50830e7.jpg
+wwwroot\Uploads\ProfileImages\19be80bd-0229-426c-ba0f-d6cdc26082d4.jpg
+wwwroot\Uploads\PostImages\0ae9b5a5-2aeb-42d6-9f3c-209f2a74f771_649732.jpg
+wwwroot\Uploads\PostImages\fdbdd173-2215-45df-bea6-1b27474665a1_810280.jpg
+wwwroot\Uploads\ProfileImages\970cc52e-16c7-4028-8e99-93d77c38ff0a.jpg
+wwwroot\Uploads\AlumniProfileImages\fdd3e7b5-56f4-4e38-923e-c0c07debe380.jpg
+wwwroot\Uploads\EventImages\79997af3-9dcd-4e35-b293-d17bd106a8f7.jpg
+wwwroot\Uploads\EventImages\a311b1c0-2263-49d9-bc54-a88e9f44a03d.jpg
+wwwroot\Uploads\ProfileImages\6007873c-a45b-4e76-8cc5-9fd774727002.jpg
+wwwroot\Uploads\AlumniProfileImages\554dc466-b7a6-4fae-b9c1-2baecbfd3591_download.jpg
+wwwroot\Uploads\PostImages\d4703c62-4445-4d42-be3e-b1d823c7a1e5_images.jpg
+wwwroot\Uploads\PostImages\cca73c30-436b-4787-a881-767cf6d3ca00.jpg
+wwwroot\Uploads\PostImages\a1b2cb5a-a6ef-4961-9cdb-763a6304fa90_810281.jpg
+wwwroot\Uploads\PostImages\79e62df0-283b-46c7-bbc9-4afffd3793b0.jpg
+wwwroot\Uploads\EventImages\6f04804c-eab6-4ff3-9e9b-0645199c3a4e.jpg
+wwwroot\Uploads\EventImages\c549f060-3baa-44dc-811d-e06c831265cc.jpg
+wwwroot\Uploads\EventImages\85a24f80-5392-4ec7-80d3-6126c305f884.jpg
+wwwroot\Uploads\PostImages\e37c67d7-08b0-4fb9-b872-d5402e4cddf4_966128.jpg
+wwwroot\Uploads\ProfileImages\5095ab88-81e2-4860-9ad6-738248b6a219.webp
+wwwroot\Uploads\NewsImages\0350b057-2f6c-4f7f-a555-c916fe001750_6551b154ea203c4f76eebf4bef177955.webp
+wwwroot\Uploads\NewsImages\4dda36cd-cb9b-46c8-8076-c64e134df370.webp
+wwwroot\Uploads\NewsImages\fc089445-0d81-4472-a02e-8654a93ec145_download.jpg
+wwwroot\Uploads\NewsImages\3d516881-2146-4c6f-ae4a-ebc51a7f4b38.jpg
+wwwroot\Uploads\NewsImages\257c321a-39ed-4bec-b1a8-84408834c41a_download (2).jpg
+wwwroot\Uploads\NewsImages\eae591ed-23ea-49d4-aa6b-aa299cafd45b.jpg
+wwwroot\Uploads\NewsImages\244bfd7a-0274-4ee7-a30d-fb306c6d8e35_download (1).jpg
+wwwroot\Uploads\NewsImages\227a1e8d-8dcb-4b82-9d03-47d7803f446b.jpg
+wwwroot\Uploads\NewsImages\c385eb4a-e891-4e3f-bf52-c2004fc3f0c1_download (1).jpg
+wwwroot\Uploads\NewsImages\45aaf466-749c-4188-b2d5-32cccd4c6d96.jpg
+wwwroot\Uploads\NewsImages\47a12474-4178-449c-ba8d-8f06550775fc.jpg
+wwwroot\Uploads\EventImages\b29ab035-6aae-43f0-90ee-0666fe4adadc.jpg
+wwwroot\Uploads\EventImages\59ff9ce0-a069-43ce-b462-fffd9ed746c8.jpg

@@ -16,5 +16,7 @@ namespace AlumniPortal.Interface
         Task UpdateAsync(AlumniProfile profile);
         Task DeleteAsync(Guid id);
         Task SaveAsync();
+
+        Task<AlumniProfile?> ApproveProfileAsync(Guid id);
     }
 }

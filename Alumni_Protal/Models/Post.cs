@@ -11,7 +11,6 @@ public class Post
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation
-    [JsonIgnore]
     [ForeignKey("UserId")]
     public User? User { get; set; }
     [JsonIgnore]

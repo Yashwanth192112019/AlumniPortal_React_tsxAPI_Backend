@@ -26,7 +26,8 @@
               "schema": {
                 "required": [
                   "Department",
-                  "FullName"
+                  "FullName",
+                  "LinkedInUrl"
                 ],
                 "type": "object",
                 "properties": {
@@ -168,7 +169,8 @@
               "schema": {
                 "required": [
                   "Department",
-                  "FullName"
+                  "FullName",
+                  "LinkedInUrl"
                 ],
                 "type": "object",
                 "properties": {
@@ -296,6 +298,29 @@
         "parameters": [
           {
             "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/AlumniProfile/{id}/approve": {
+      "put": {
+        "tags": [
+          "AlumniProfile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
@@ -518,7 +543,31 @@
         }
       }
     },
-    "/api/Connection/pending": {
+    "/api/Connection/accepted": {
+      "get": {
+        "tags": [
+          "Connection"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Connection/pending/received": {
+      "get": {
+        "tags": [
+          "Connection"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Connection/pending/sent": {
       "get": {
         "tags": [
           "Connection"
@@ -1009,12 +1058,12 @@
                   "StartsAt": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "EndsAt": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "IsApproved": {
                     "type": "boolean"
@@ -1135,7 +1184,7 @@
             "schema": {
               "type": "string",
               "format": "date-time",
-              "example": "2025-11-08T12:37:49Z"
+              "example": "2025-11-13T05:44:17Z"
             }
           },
           {
@@ -1144,7 +1193,7 @@
             "schema": {
               "type": "string",
               "format": "date-time",
-              "example": "2025-11-08T12:37:49Z"
+              "example": "2025-11-13T05:44:17Z"
             }
           }
         ],
@@ -1184,13 +1233,13 @@
                     "type": "string",
                     "description": "Select the event start date and time.",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "EndsAt": {
                     "type": "string",
                     "description": "Select the event start date and time.",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "Image": {
                     "type": "string",
@@ -1701,7 +1750,7 @@
             "schema": {
               "type": "string",
               "format": "date-time",
-              "example": "2025-11-08T12:37:49Z"
+              "example": "2025-11-13T05:44:17Z"
             }
           },
           {
@@ -1710,7 +1759,7 @@
             "schema": {
               "type": "string",
               "format": "date-time",
-              "example": "2025-11-08T12:37:49Z"
+              "example": "2025-11-13T05:44:17Z"
             }
           }
         ],
@@ -1748,7 +1797,7 @@
                   "CreatedAt": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "postimage": {
                     "type": "string",
@@ -1826,7 +1875,7 @@
                   "CreatedAt": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "postimage": {
                     "type": "string",
@@ -2006,7 +2055,7 @@
                   "DateOfBirth": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "RoleId": {
                     "type": "integer",
@@ -2115,7 +2164,7 @@
                   "DateOfBirth": {
                     "type": "string",
                     "format": "date-time",
-                    "example": "2025-11-08T12:37:49Z"
+                    "example": "2025-11-13T05:44:17Z"
                   },
                   "ProfileImage": {
                     "type": "string",
@@ -2322,13 +2371,13 @@
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "updatedAt": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           }
         },
         "additionalProperties": false
@@ -2354,7 +2403,7 @@
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "post": {
             "$ref": "#/components/schemas/Post"
@@ -2432,13 +2481,13 @@
           "requestedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "respondedAt": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           }
         },
         "additionalProperties": false
@@ -2579,13 +2628,13 @@
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "endDate": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "isCurrent": {
             "type": "boolean"
@@ -2623,13 +2672,13 @@
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "endDate": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "isCurrent": {
             "type": "boolean"
@@ -2652,13 +2701,13 @@
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "endDate": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "isCurrent": {
             "type": "boolean",
@@ -2694,12 +2743,12 @@
           "startsAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "endsAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "createdByUserId": {
             "type": "string",
@@ -2761,7 +2810,7 @@
           "registeredAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           }
         },
         "additionalProperties": false
@@ -2843,7 +2892,7 @@
           "sentAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "isRead": {
             "type": "boolean"
@@ -2880,7 +2929,7 @@
           "publishedAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "publishedByUserId": {
             "type": "string",
@@ -2911,7 +2960,10 @@
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
           }
         },
         "additionalProperties": false
@@ -3004,7 +3056,7 @@
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:48Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "profileImageUrl": {
             "maxLength": 255,
@@ -3093,13 +3145,13 @@
           "createdAt": {
             "type": "string",
             "format": "date-time",
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           },
           "updatedAt": {
             "type": "string",
             "format": "date-time",
             "nullable": true,
-            "example": "2025-11-08T12:37:49Z"
+            "example": "2025-11-13T05:44:17Z"
           }
         },
         "additionalProperties": false

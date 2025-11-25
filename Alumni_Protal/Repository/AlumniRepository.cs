@@ -98,5 +98,22 @@ namespace AlumniPortal.Repository
         {
             await _context.SaveChangesAsync();
         }
+
+        // ✅ NEW METHOD: Approve Alumni Profile
+        public async Task<AlumniProfile?> ApproveProfileAsync(Guid id)
+        {
+            var profile = await _context.AlumniProfiles.FirstOrDefaultAsync(p => p.Id == id);
+            if (profile == null)
+                return null;
+
+            profile.ProfileVisibleToPublic = true;
+            profile.UpdatedAt = DateTime.UtcNow;
+
+            _context.AlumniProfiles.Update(profile);
+            await _context.SaveChangesAsync();
+
+            return profile;
+        }
+
     }
 }

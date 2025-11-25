@@ -33,15 +33,7 @@ namespace AlumniPortal.Services
 
         public async Task<Post?> UpdatePostAsync(Guid id, Post updatedPost)
         {
-            var existingPost = await _postRepository.GetByIdAsync(id);
-            if (existingPost == null)
-                return null;
-
-            existingPost.Caption = updatedPost.Caption ?? existingPost.Caption;
-            existingPost.ImageUrl = updatedPost.ImageUrl ?? existingPost.ImageUrl;
-            existingPost.CreatedAt = existingPost.CreatedAt; // preserve creation date
-
-            return await _postRepository.UpdateAsync(existingPost);
+            return await _postRepository.UpdateAsync(updatedPost);
         }
 
         public async Task<bool> DeletePostAsync(Guid id) => await _postRepository.DeleteAsync(id);
